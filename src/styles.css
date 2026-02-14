@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    color-scheme: dark;
+}
+
+html,
+body {
+    height: 100%;
+    background: #020308; /* Deep dark background */
+    overflow-x: hidden;
+}
+
+/* --- PRESERVED UTILITIES (Do not remove) --- */
+
+::selection {
+    background: rgba(34, 211, 238, 0.22);
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(14px);
+}
+
+.soft-ring {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+
+.shadow-pro {
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.07),
+        0 18px 60px rgba(0, 0, 0, 0.55);
+}
+
+.section-divider {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.10), transparent);
+    height: 1px;
+}
+
+/* CLEAN noise */
+.bg-noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+}
+
+/* Embla Carousel Styles */
+.embla__viewport {
+    overflow: hidden;
+}
+
+.embla__container {
+    display: flex;
+    gap: 14px;
+}
+
+.embla__slide {
+    flex: 0 0 86%;
+}
+
+@media (min-width: 640px) {
+    .embla__slide {
+        flex: 0 0 56%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .embla__slide {
+        flex: 0 0 42%;
+    }
+}
+
+/* Premium grid background */
+.bg-grid {
+    background-image:
+        linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 70px 70px;
+    mask-image: radial-gradient(circle at 50% 20%, black 35%, transparent 70%);
+}
+
+/* --- UPDATED PROFESSIONAL STYLES --- */
+
+/* Animated Text Gradient */
+.text-gradient {
+    background: linear-gradient(to right, #22d3ee, #a78bfa, #e879f9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200% auto;
+    animation: gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Hero Frame & Layout */
+.hero-frame {
+    position: relative;
+    border-radius: 40px; /* Increased roundness */
+    background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.03), transparent 70%);
+    box-shadow: 
+        inset 0 1px 1px rgba(255,255,255,0.1),
+        0 20px 80px -10px rgba(0,0,0,0.8);
+    border: 1px solid rgba(255,255,255,0.05);
+    overflow: hidden;
+}
+
+.hero-bg {
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 60%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+        linear-gradient(to bottom, #0a0a12, #020205);
+}
+
+.hero-stars {
+    background-image: 
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 150px 150px, 100px 100px;
+    background-position: 0 0, 50px 50px;
+    mask-image: linear-gradient(to bottom, white, transparent);
+}
+
+.hero-wave {
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(34, 211, 238, 0.08) 0px,
+        rgba(34, 211, 238, 0.08) 1px,
+        transparent 1px,
+        transparent 40px
+    );
+    transform: perspective(1000px) rotateX(65deg) translateY(0);
+    transform-origin: bottom;
+    mask-image: linear-gradient(to top, white, transparent 60%);
+}
+
+.vignette {
+    background: radial-gradient(circle at center, transparent 30%, #020308 100%);
+}
+
+/* Updated Buttons */
+.btn-primary {
+    background: white;
+    color: black;
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(34, 211, 238, 0.4);
+    opacity: 0.95;
+}
+
+.btn-ghost {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: white;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-ghost:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+}
+
+.hero-model { 
+    touch-action: none; 
+}
+
+@media (pointer: coarse) {
+    .hero-model { touch-action: pan-y; }
+}
